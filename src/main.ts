@@ -1,17 +1,25 @@
 import Phaser from 'phaser';
-import { HelloScene } from './scenes/HelloScene';
+import { SnakeScene } from './scenes/SnakeScene';
+import { ResultScene } from './scenes/ResultScene';
 
 const config: Phaser.Types.Core.GameConfig = {
   type: Phaser.AUTO,
   parent: 'game-container',
   backgroundColor: '#ffffff',
+  physics: {
+    default: 'arcade',
+    arcade: {
+      gravity: { x: 0, y: 0 },
+      debug: false,
+    },
+  },
   scale: {
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH,
     width: 1280,
     height: 720,
   },
-  scene: [HelloScene],
+  scene: [SnakeScene, ResultScene],
 };
 
 const game = new Phaser.Game(config);
